@@ -33,9 +33,10 @@ export function SimBar() {
         <span className="hidden shrink-0 lg:flex">
           <PaperbidMark href="/home" tone="bar" />
         </span>
-        <span aria-hidden="true" className="hidden h-4 w-px bg-ps-bar-2 lg:block" />
-        {/* Below 1024px the workspace switcher lives in Settings > Workspaces, so the bar fits tablets. */}
-        <div className="hidden lg:block">
+        <span aria-hidden="true" className="hidden h-4 w-px bg-ps-bar-2 xl:block" />
+        {/* Below 1280px the workspace switcher lives in Settings > Workspaces, so the bar fits tablets and
+            small laptops even with wider system fonts (Linux, Windows). */}
+        <div className="hidden xl:block">
           <WorkspaceMenu />
         </div>
         <PlatformSwitcher />
