@@ -189,6 +189,22 @@
   animation: ad-set 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* The typed headline's caret: an ink bar that blinks between keystrokes. */
+@keyframes ad-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.ad-caret {
+  display: inline-block;
+  width: 0.05em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+  background: var(--ad-ink);
+  animation: ad-blink 1s steps(1) infinite;
+}
+
 /* The clip-out coupon */
 .ad-coupon {
   border: 2px dashed var(--ad-ink);
@@ -196,7 +212,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-new > * {
+  .ad-new > *,
+  .ad-caret {
     animation: none;
   }
   .ad-btn,

@@ -65,7 +65,7 @@ export function Colophon() {
           <p className="ad-wordmark text-[1rem] text-[var(--ad-on-black)]">Paperbid</p>
           <span className="ad-rule-mark mt-4" aria-hidden="true" />
           <p className="mt-5 text-[1.05rem] text-[var(--ad-on-black)]">
-            Created by <CreatorCredit />. Free and open source under the GNU AGPL-3.0.
+            Created by <CreatorCredit />. Free and open-source.
           </p>
           <p className="mt-5 max-w-xl text-[0.92rem] leading-relaxed text-[var(--ad-on-black-2)]">
             Paper money only. Nothing in Paperbid spends real money, places real ads or connects to a real ad account, and its results are not predictions of real campaign

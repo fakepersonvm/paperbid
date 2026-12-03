@@ -533,8 +533,9 @@ cd packages/cli/publish && npm publish
 ```
 
 Normally you don't publish by hand: pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`,
-which builds with that version, runs the unit tests and the clean-install smoke test, and publishes
-with npm provenance (trusted publishing over OIDC, or an `NPM_TOKEN` secret). CI runs the same
+which builds with that version, runs the unit tests and the clean-install smoke test, and stages the
+release on npm with provenance (trusted publishing over OIDC, or an `NPM_TOKEN` secret). A staged version
+is not public until a maintainer approves it on npmjs.com (or runs `npm stage approve <id>`). CI runs the same
 build and smoke test on Linux and macOS for every push, so a broken package shows up before a release.
 
 The build uses the TypeScript compiler API (already a dev dependency; no esbuild needed):

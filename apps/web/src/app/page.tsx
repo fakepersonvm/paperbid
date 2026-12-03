@@ -8,6 +8,7 @@ import { Campaign, Colophon, Masthead } from "@/components/marketing/chrome";
 import { Coupon } from "@/components/marketing/coupon";
 import { Demonstration } from "@/components/marketing/demonstration";
 import { HeroVideo } from "@/components/marketing/hero-video";
+import { TypedHeadline } from "@/components/marketing/typed-headline";
 import { StartButton } from "@/components/marketing/start";
 import { CREATOR, SITE } from "@/lib/site";
 import portrait from "../../public/site/brayden-cruz.webp";
@@ -66,9 +67,7 @@ export default function Landing() {
           aria-labelledby="hero"
           className="ad-page mx-auto grid w-full max-w-[70rem] px-5 pb-8 pt-7 [grid-template-areas:'h'_'rule'_'act'_'fig'_'copy'_'mark'] sm:px-12 sm:pb-9 sm:pt-10"
         >
-          <h1 id="hero" className="ad-display text-center text-[clamp(2.5rem,5.6vw,4.5rem)] [grid-area:h]">
-            Nobody gets a sandbox. So I built one.
-          </h1>
+          <TypedHeadline id="hero" className="ad-display text-center text-[clamp(2.5rem,5.6vw,4.5rem)] [grid-area:h]" />
           <span className="ad-rule-mark mx-auto mt-4 [grid-area:rule]" aria-hidden="true" />
           <div className="mt-6 flex flex-wrap justify-center gap-3 [grid-area:act]">
             <StartButton id="start" />

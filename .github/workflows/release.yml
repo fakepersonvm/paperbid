@@ -1,8 +1,9 @@
 # Publish the `paperbid` npm package (CLI + MCP server + local web app) when a version tag is pushed:
 #   git tag v0.1.0 && git push origin v0.1.0
 # The tag sets the package version. The package is built, smoke-tested from a clean install, then
-# published with npm provenance. Auth: npm trusted publishing (OIDC, configure it on npmjs.com for
-# this repo and workflow file), or an NPM_TOKEN repository secret as a fallback.
+# STAGED on npm with provenance: nothing goes public until the owner approves the staged version on
+# npmjs.com (or runs `npm stage approve <id>`). Auth: npm trusted publishing (OIDC; staged publishes are
+# always allowed for a trusted publisher), or an NPM_TOKEN repository secret as a fallback.
 name: Release
 
 on:
@@ -52,8 +53,12 @@ jobs:
       - name: Smoke test from a clean install
         run: npm run test:package
 
-      - name: Publish
+      # `npm stage publish` needs npm 11.19 or newer; pin it rather than rely on the npm bundled with Node.
+      - name: npm with staged publishing
+        run: npm install -g npm@^11.19.0 && npm -v
+
+      - name: Stage for approval on npmjs.com
         working-directory: packages/cli/publish
-        run: npm publish --provenance --access public
+        run: npm stage publish . --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
