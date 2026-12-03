@@ -1,0 +1,36 @@
+{
+  "name": "@paperbid/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "lint": "eslint",
+    "typegen": "next typegen",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@paperbid/engine": "*",
+    "@paperbid/store": "*",
+    "clsx": "^2.1.1",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7",
+    "@paperbid/mcp": "*"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^6.0.3"
+  }
+}

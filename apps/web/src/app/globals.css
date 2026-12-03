@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/*
+ * Paperbid design tokens. OWNER: shell team.
+ *
+ * Paperbid's own screens (top bar, onboarding, Home, Learn, Settings) use the ps-* tokens below:
+ * neutral grays, white panels, the system face and one blue for primary actions, so they read like
+ * the ad platforms' own business pages rather than a separate product. Platform UIs (/meta, /google) mimic
+ * the real platforms and should style themselves; nothing here forces a font
+ * or color onto them beyond a neutral system font on <body>.
+ *
+ * Use in Tailwind as bg-ps-paper, text-ps-ink, border-ps-rule, font-ps, ...
+ */
+
+/* Theme: ps-* tokens follow prefers-color-scheme, overridable with <html class="light|dark">
+ * (Settings > Appearance). Tailwind's dark: variant follows the same choice, and inside the Google Ads UI
+ * its own Appearance setting (data-google-theme on the GoogleTheme wrapper) wins. */
+@custom-variant dark {
+  &:where([data-google-theme="dark"], [data-google-theme="dark"] *) {
+    @slot;
+  }
+  &:where(:root.dark, :root.dark *):not(:where([data-google-theme="light"], [data-google-theme="light"] *)) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *):not(:where([data-google-theme="light"], [data-google-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --ps-paper: #f2f3f5;
+  --ps-paper-2: #e6e8eb;
+  --ps-card: #ffffff;
+  --ps-ink: #1d2129;
+  --ps-ink-2: #4b5160;
+  --ps-ink-3: #656b78;
+  --ps-rule: #dadde1;
+  --ps-rule-strong: #c3c7cd;
+  --ps-money: #1f7a4c;
+  --ps-money-ink: #ffffff;
+  --ps-money-soft: #dff1e6;
+  --ps-marker: #2f5fd0;
+  --ps-marker-ink: #ffffff;
+  --ps-alert: #c0392b;
+  --ps-alert-soft: #fbe4e1;
+  --ps-warn: #9a5b00;
+  --ps-warn-soft: #fdf0d9;
+  --ps-primary: #2f5fd0;
+    --ps-primary-ink: #ffffff;
+    --ps-focus: #2f5fd0;
+  --ps-bar: #ffffff;
+  --ps-bar-2: #eceef1;
+  --ps-bar-ink: #1d2129;
+  --ps-bar-ink-2: #5d6370;
+  --ps-grid: transparent;
+  --ps-shadow: 0 1px 2px rgb(29 33 41 / 0.08), 0 4px 12px -6px rgb(29 33 41 / 0.18);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --ps-paper: #18191c;
+    --ps-paper-2: #232428;
+    --ps-card: #202125;
+    --ps-ink: #e6e7ea;
+    --ps-ink-2: #b0b3ba;
+    --ps-ink-3: #8b8f98;
+    --ps-rule: #33353a;
+    --ps-rule-strong: #45484f;
+    --ps-money: #4fb985;
+    --ps-money-ink: #0d1a13;
+    --ps-money-soft: #1b3326;
+    --ps-marker: #7aa2ff;
+    --ps-marker-ink: #111317;
+    --ps-alert: #f08a7a;
+    --ps-alert-soft: #3b211e;
+    --ps-warn: #e8b25c;
+    --ps-warn-soft: #372a14;
+    --ps-primary: #7aa2ff;
+    --ps-primary-ink: #111317;
+    --ps-focus: #7aa2ff;
+    --ps-bar: #202125;
+    --ps-bar-2: #2c2e33;
+    --ps-bar-ink: #e6e7ea;
+    --ps-bar-ink-2: #a3a7af;
+    --ps-grid: transparent;
+    --ps-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -8px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root.dark {
+  --ps-paper: #18191c;
+  --ps-paper-2: #232428;
+  --ps-card: #202125;
+  --ps-ink: #e6e7ea;
+  --ps-ink-2: #b0b3ba;
+  --ps-ink-3: #8b8f98;
+  --ps-rule: #33353a;
+  --ps-rule-strong: #45484f;
+  --ps-money: #4fb985;
+  --ps-money-ink: #0d1a13;
+  --ps-money-soft: #1b3326;
+  --ps-marker: #7aa2ff;
+  --ps-marker-ink: #111317;
+  --ps-alert: #f08a7a;
+  --ps-alert-soft: #3b211e;
+  --ps-warn: #e8b25c;
+  --ps-warn-soft: #372a14;
+  --ps-primary: #7aa2ff;
+    --ps-primary-ink: #111317;
+    --ps-focus: #7aa2ff;
+  --ps-bar: #202125;
+  --ps-bar-2: #2c2e33;
+  --ps-bar-ink: #e6e7ea;
+  --ps-bar-ink-2: #a3a7af;
+  --ps-grid: transparent;
+  --ps-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -8px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ps-paper: var(--ps-paper);
+  --color-ps-paper-2: var(--ps-paper-2);
+  --color-ps-card: var(--ps-card);
+  --color-ps-ink: var(--ps-ink);
+  --color-ps-ink-2: var(--ps-ink-2);
+  --color-ps-ink-3: var(--ps-ink-3);
+  --color-ps-rule: var(--ps-rule);
+  --color-ps-rule-strong: var(--ps-rule-strong);
+  --color-ps-money: var(--ps-money);
+  --color-ps-money-ink: var(--ps-money-ink);
+  --color-ps-money-soft: var(--ps-money-soft);
+  --color-ps-marker: var(--ps-marker);
+  --color-ps-marker-ink: var(--ps-marker-ink);
+  --color-ps-alert: var(--ps-alert);
+  --color-ps-alert-soft: var(--ps-alert-soft);
+  --color-ps-warn: var(--ps-warn);
+  --color-ps-warn-soft: var(--ps-warn-soft);
+  --color-ps-focus: var(--ps-focus);
+  --color-ps-primary: var(--ps-primary);
+  --color-ps-primary-ink: var(--ps-primary-ink);
+  --color-ps-bar: var(--ps-bar);
+  --color-ps-bar-2: var(--ps-bar-2);
+  --color-ps-bar-ink: var(--ps-bar-ink);
+  --color-ps-bar-ink-2: var(--ps-bar-ink-2);
+  --font-ps: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-ps-mono: var(--font-fragment-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --shadow-ps: var(--ps-shadow);
+  /* Back-compat with the scaffold's tokens. */
+  --color-background: var(--ps-paper);
+  --color-foreground: var(--ps-ink);
+  --font-mono: var(--font-ps-mono);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Neutral default so platform UIs start from a system font, like the real products. */
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--ps-paper);
+  color: var(--ps-ink);
+}
+
+/* Paperbid surfaces: landing, /home, /onboarding, /settings and the sim bar. */
+.ps-surface {
+  font-family: var(--font-ps);
+  font-optical-sizing: auto;
+  background: var(--ps-paper);
+  color: var(--ps-ink);
+}
+
+/* Retired: the engineering-paper grid. Kept as a no-op so stray uses render plain. */
+.ps-grid-paper {
+}
+
+.ps-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page titles, set like the ad platforms' own: the system face, bold, normal width. */
+.ps-display {
+  font-family: var(--font-ps);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+:where(.ps-surface) :focus-visible,
+.ps-focus:focus-visible {
+  outline: 2px solid var(--ps-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Native <dialog> used by ui/dialog and ui/drawer. */
+dialog.ps-dialog::backdrop {
+  background: rgb(15 20 25 / 0.45);
+  backdrop-filter: blur(2px);
+}
+dialog.ps-dialog[open] {
+  animation: ps-dialog-in 160ms ease-out;
+}
+dialog.ps-drawer[open] {
+  animation: ps-drawer-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ps-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@keyframes ps-drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+/* Sim clock "tick" when time moves forward. */
+@keyframes ps-tick {
+  0% {
+    background-color: var(--ps-marker);
+    color: var(--ps-marker-ink);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.ps-ticked {
+  animation: ps-tick 700ms ease-out;
+}
+
+@keyframes ps-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.ps-pulse {
+  animation: ps-pulse-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ps-spin {
+  animation: ps-spin 0.8s linear infinite;
+}
+
+/* Banknote on the landing page: the one loud element. */
+@keyframes ps-note-in {
+  from {
+    transform: translateY(18px) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(-3deg);
+    opacity: 1;
+  }
+}
+.ps-note-in {
+  animation: ps-note-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

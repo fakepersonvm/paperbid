@@ -1,0 +1,70 @@
+name: Doesn't match the real platform
+description: Something in the simulator behaves, looks or is named differently from the live Meta Ads or Google Ads.
+title: "[Realism] "
+labels: ["realism"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the platform itself recently changed, please use **Platform changelog** instead. This form is for things the simulator gets wrong.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Meta Ads (simulated)
+        - Google Ads (simulated)
+        - Merchant Center (simulated)
+        - Both / engine
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Campaign creation flow
+        - Fields, labels or limits
+        - Statuses, review or policy
+        - Delivery, pacing or learning phase
+        - Auction, costs or benchmarks
+        - Reporting, columns or attribution
+        - Errors and messages
+        - Billing and paper money
+        - Navigation or layout
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: sim
+    attributes:
+      label: What Paperbid does
+      placeholder: "Creating an ad set with a $0.50 daily budget succeeds."
+    validations:
+      required: true
+  - type: textarea
+    id: real
+    attributes:
+      label: What the real platform does
+      placeholder: "Ads Manager shows: 'Your budget must be at least $1.00 per day.'"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (official doc link or "observed in my account on <date>")
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce in Paperbid
+      description: Brand, scenario, and the steps or commands. A CLI or API command sequence is perfect.
+      placeholder: |
+        paperbid run account.create platform=meta name=Test brandId=northloop startingFunds=500
+        ...
+  - type: input
+    id: seed
+    attributes:
+      label: Workspace seed (Settings > Workspace), if relevant
+      description: Same seed + same commands = same world, so this lets us replay what you saw.

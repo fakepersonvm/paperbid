@@ -1,0 +1,30 @@
+{
+  "name": "@paperbid/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "paperbid CLI: drive simulated Meta Ads + Google Ads accounts from the terminal. Publishes as `paperbid` via scripts/build.ts.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "paperbid": "./bin/paperbid.js"
+  },
+  "scripts": {
+    "start": "node ./bin/paperbid.js",
+    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "build:npm": "node ./scripts/build.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@paperbid/engine": "*",
+    "@paperbid/mcp": "*",
+    "@paperbid/store": "*",
+    "commander": "^15.1.0"
+  }
+}

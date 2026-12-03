@@ -1,0 +1,10 @@
+{
+  "name": "Paperbid: paper trading for paid media",
+  "short_name": "Paperbid",
+  "description": "Practice Meta Ads and Google Ads with paper money.",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#f3f4ee",
+  "theme_color": "#1b2430",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

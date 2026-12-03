@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest a feature for the simulator, the learning experience or the API/CLI/MCP.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to learn or do?
+      description: Describe the problem first. "As a beginner I can't tell why my ad set is Learning limited" beats "add a button".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: dropdown
+    id: realplatform
+    attributes:
+      label: Does the real platform have this?
+      options:
+        - "Yes, and Paperbid should mirror it (please link a source below)"
+        - "No, it's a learning aid (coaching, grading, explanations)"
+        - "No, it's tooling (API, CLI, MCP, export)"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source, if it exists on the real platform
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

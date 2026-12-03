@@ -1,0 +1,38 @@
+{
+  "name": "paperbid",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @paperbid/web",
+    "local": "NEXT_PUBLIC_PAPERBID_MODE=local npm run dev -w @paperbid/web",
+    "build": "npm run build -w @paperbid/web",
+    "build:local": "NEXT_PUBLIC_PAPERBID_MODE=local PAPERBID_DIST_DIR=.next-local npm run build -w @paperbid/web",
+    "start": "npm run start -w @paperbid/web",
+    "test": "npm test --workspaces --if-present && node --test .github/scripts/*.test.mjs",
+    "test:engine": "npm test -w @paperbid/engine",
+    "test:sweep": "npm run test:sweep -w @paperbid/engine",
+    "test:e2e": "npm run build:local && npm run build && playwright test -c tests/e2e/playwright.config.ts",
+    "typecheck": "npm run typecheck -w @paperbid/engine -w @paperbid/store -w @paperbid/mcp -w @paperbid/cli && npm run typegen -w @paperbid/web && tsc -p apps/web --noEmit && tsc -p tests/e2e",
+    "lint": "npm run lint -w @paperbid/web && npm run lint:packages",
+    "lint:packages": "eslint packages",
+    "paperbid": "node packages/cli/bin/paperbid.js",
+    "mcp": "node packages/mcp/bin/paperbid-mcp.js",
+    "build:web:npm": "NEXT_PUBLIC_PAPERBID_MODE=local PAPERBID_STANDALONE=1 PAPERBID_DIST_DIR=.next-npm NEXT_TELEMETRY_DISABLED=1 npm run build -w @paperbid/web",
+    "build:npm": "npm run build:web:npm && node packages/cli/scripts/build.ts --with-web",
+    "test:package": "node packages/cli/scripts/smoke-package.mjs",
+    "test:e2e:run": "playwright test -c tests/e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^9.39.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,84 @@
+name: Platform changelog
+description: Meta Ads or Google Ads changed something (a field, limit, default, status, error, policy, report). Help the simulator keep up.
+title: "[Platform change] "
+labels: ["platform-change", "realism"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for keeping Paperbid current. Realism is the whole point, so platform changes are our most valuable issues.
+        Please link an **official** source (Meta Business Help Center, developers.facebook.com, Google Ads Help, developers.google.com/google-ads, the official Google Ads or Meta blogs and developer changelogs). Screenshots of the live UI help too; blur account names and IDs.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Meta Ads
+        - Google Ads
+        - Google Merchant Center
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      multiple: true
+      options:
+        - New feature or option
+        - Removed or deprecated feature
+        - Renamed field, label or menu item
+        - Limit or character count changed
+        - Default value changed
+        - Minimum budget or bid changed
+        - Status or delivery behavior changed
+        - Error message changed
+        - Policy or ad review changed
+        - Reporting, metrics or attribution changed
+        - Navigation or layout changed
+        - API change (Marketing API / Google Ads API)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What changed
+      description: Before and after, as precisely as you can (exact labels and numbers).
+      placeholder: |
+        Before: Responsive search ads allowed up to 15 headlines.
+        After: ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      placeholder: https://support.google.com/google-ads/answer/...
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective date or rollout
+      description: When it took effect, or "rolling out", "beta", "US only", etc.
+      placeholder: "2026-12-01, rolling out to all accounts"
+  - type: textarea
+    id: where
+    attributes:
+      label: Where in Paperbid (if you know)
+      description: The spec file or screen that needs to change. Spec constants live in `packages/engine/src/meta/spec/` and `packages/engine/src/google/spec/`.
+      placeholder: packages/engine/src/google/spec/ads.ts (RSA_LIMITS)
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or extra notes
+      description: Drag images here. Please remove real account names, IDs and personal data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched open issues and the latest "Verify platform specs" issue for this change.
+          required: true
+        - label: I'd like to open the pull request for this myself.

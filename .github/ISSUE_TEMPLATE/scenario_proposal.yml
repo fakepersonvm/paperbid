@@ -1,0 +1,62 @@
+name: Scenario proposal
+description: Propose a guided learning scenario (a situation to set up, a goal, and how to grade it).
+title: "[Scenario] "
+labels: ["scenario"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good scenarios teach one real-world skill under realistic pressure: a learning phase that resets, a budget that runs out on Black Friday, a disapproved ad the day before a launch. See docs/contributing/adding-a-scenario.md.
+  - type: input
+    id: name
+    attributes:
+      label: Working title
+      placeholder: "Rescue a Learning limited ad set"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Meta Ads
+        - Google Ads
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: Skill it teaches
+      placeholder: "Consolidating ad sets to exit learning; why significant edits reset learning."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Starting situation
+      description: Brand (one of the fictional brands, e.g. northloop, brazoswick-plumbing), date, budget, what already exists, what's wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and how to grade it
+      description: Measurable outcomes the engine can check (CPA under $X after 7 days, no disapproved ads, all ad sets out of learning) and common wrong moves to call out.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Real-world reference (optional)
+      description: An official doc that explains the behavior being taught.

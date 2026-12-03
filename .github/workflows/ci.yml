@@ -1,0 +1,122 @@
+# Typecheck, test, lint and build on every push to main and every pull request.
+# Node 26 runs the engine's TypeScript directly (type stripping), same as local development.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  FORCE_COLOR: "1"
+
+jobs:
+  seed-sweep:
+    name: Scenario seed sweep (30 seeds)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Seed sweep (every scenario on 30 seeds; npm test runs a 5-seed fast path)
+        run: npm run test:sweep
+
+  package:
+    name: npm package works from a clean install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the publishable package (CLI + MCP + bundled local web app)
+        run: npm run build:npm
+
+      - name: Pack, install into an empty project, use the CLI, stdio MCP and paperbid serve
+        run: npm run test:package
+
+  check:
+    name: Typecheck, test, lint, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck (engine, store, MCP, CLI, web)
+        run: npm run typecheck
+
+      - name: Unit tests (every workspace + repo scripts)
+        run: npm test
+
+      - name: Lint (web)
+        run: npm run lint
+
+      - name: Build (local mode, for the local-mode UI e2e test)
+        run: npm run build:local
+
+      - name: Build (hosted mode)
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (headless, browser + local mode)
+        run: npm run test:e2e:run
+
+      - name: Upload e2e report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-report
+          path: |
+            tests/e2e/.report
+            tests/e2e/.results
+            tests/e2e/screenshots
+          retention-days: 7
+
+      - name: Spec freshness report
+        if: always()
+        run: |
+          node .github/scripts/spec-staleness.mjs --days 90 --out spec-report.md \
+            --repo-url "${{ github.server_url }}/${{ github.repository }}" --ref "${{ github.sha }}"
+          {
+            echo "## Platform spec freshness"
+            echo
+            head -n 20 spec-report.md
+          } >> "$GITHUB_STEP_SUMMARY"

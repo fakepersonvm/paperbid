@@ -1,0 +1,84 @@
+# Opens (or refreshes) a monthly "Verify platform specs" issue listing every platform constant whose
+# "verified" date is older than 90 days. See docs/keeping-current.md.
+name: Verify platform specs
+
+on:
+  schedule:
+    # 14:00 UTC on the 1st of every month
+    - cron: "0 14 1 * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Flag items verified more than this many days ago"
+        required: false
+        default: "90"
+      dry_run:
+        description: "Only write the report to the job summary; do not open an issue"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: verify-platform-specs
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DAYS: ${{ github.event.inputs.days || '90' }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: platform-specs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+
+      - name: Build the report
+        run: |
+          node .github/scripts/spec-staleness.mjs \
+            --days "$DAYS" \
+            --repo-url "${{ github.server_url }}/${{ github.repository }}" \
+            --ref "${{ github.sha }}" \
+            --out report.md \
+            --summary-json summary.json
+          cat summary.json
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or refresh the issue
+        if: env.DRY_RUN != 'true'
+        run: |
+          set -euo pipefail
+          stale=$(node -p "require('./summary.json').stale")
+          missing=$(node -p "require('./summary.json').missing")
+          future=$(node -p "require('./summary.json').future")
+          month=$(date -u +%Y-%m)
+          title="Verify platform specs ($month): $stale item(s) older than $DAYS days"
+
+          if [ "$stale" = "0" ] && [ "$missing" = "0" ] && [ "$future" = "0" ]; then
+            echo "Everything was verified within $DAYS days. No issue needed."
+            exit 0
+          fi
+
+          gh label create "$LABEL" --color 1D76DB \
+            --description "Re-check simulator constants against the live platforms" --force
+
+          # One open issue at a time: refresh last month's if nobody closed it.
+          existing=$(gh issue list --label "$LABEL" --state open --search "Verify platform specs in:title" \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body-file report.md
+            gh issue comment "$existing" --body "Refreshed by the monthly run on $(date -u +%F): $stale item(s) older than $DAYS days, $missing spec file(s) with no verified date."
+            echo "Refreshed #$existing"
+          else
+            gh issue create --title "$title" --label "$LABEL" --body-file report.md
+          fi

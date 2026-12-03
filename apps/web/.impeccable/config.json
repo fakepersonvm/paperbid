@@ -1,0 +1,21 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "createdAt": "2026-12-02T21:55:47.706Z",
+        "reason": "agent decision: DESIGN.md scopes the lb-* logbook world to public pages; Roboto is a fallback in the simulator app's own font stack (globals.css), outside that scope"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-02T21:55:47.747Z",
+        "reason": "agent decision: generic system fallback in the simulated ad feed preview (meta/create/ad-preview.tsx), an app surface outside DESIGN.md's public-page scope"
+      }
+    ]
+  }
+}

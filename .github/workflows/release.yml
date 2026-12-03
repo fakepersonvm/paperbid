@@ -1,0 +1,59 @@
+# Publish the `paperbid` npm package (CLI + MCP server + local web app) when a version tag is pushed:
+#   git tag v0.1.0 && git push origin v0.1.0
+# The tag sets the package version. The package is built, smoke-tested from a clean install, then
+# published with npm provenance. Auth: npm trusted publishing (OIDC, configure it on npmjs.com for
+# this repo and workflow file), or an NPM_TOKEN repository secret as a fallback.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  publish:
+    name: Build, smoke-test and publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: npm ci
+
+      - name: Version from tag
+        id: version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "Tag $GITHUB_REF_NAME is not vX.Y.Z"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build the package
+        run: npm run build:web:npm && node packages/cli/scripts/build.ts --with-web --version "${{ steps.version.outputs.version }}"
+
+      - name: Smoke test from a clean install
+        run: npm run test:package
+
+      - name: Publish
+        working-directory: packages/cli/publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

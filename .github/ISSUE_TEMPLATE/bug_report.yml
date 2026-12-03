@@ -1,0 +1,71 @@
+name: Bug report
+description: Something is broken (a crash, a stuck screen, wrong numbers, an API/CLI/MCP error that isn't a simulated one).
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paperbid simulates platform glitches on purpose (Settings > Chaos level). If you saw a "Something went wrong, try again" style error, check the chaos indicator in the sim bar first. Set chaos to 0 to rule it out.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. New workspace, seed 42, brand Northloop
+        2. Meta > Create > Sales
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Hosted site (paperbid.dev)
+        - Local mode web app
+        - REST API
+        - CLI
+        - MCP server
+        - Engine (library)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "main @ abc1234, or paperbid 0.1.0"
+  - type: input
+    id: env
+    attributes:
+      label: Browser / OS / Node version
+      placeholder: "Chrome 142 on macOS 26, Node 26.7"
+  - type: dropdown
+    id: chaos
+    attributes:
+      label: Chaos level when it happened
+      options:
+        - "0 off"
+        - "1 realistic (default)"
+        - "2 rough day"
+        - "3 chaos"
+        - "Don't know"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors, console output or an exported workspace
+      description: Settings > Export gives a JSON file that reproduces your world. It contains no API keys. Remove anything personal before attaching.
+      render: shell

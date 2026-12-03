@@ -1,0 +1,12 @@
+# GitHub Actions are pinned to full commit SHAs (with the release tag in a comment); Dependabot bumps
+# both. npm dependencies are updated by hand
+# (Next.js, React and zod upgrades need a human to check the simulator still matches).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

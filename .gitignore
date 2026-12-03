@@ -1,0 +1,19 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+
+# Paperbid
+packages/cli/publish/
+tests/e2e/screenshots/
+tests/e2e/.results/
+tests/e2e/.plates/
+tests/e2e/.report/
+tests/e2e/.data/
+.next-local
+tests/e2e/.data-ui/
+.next-npm
+.next-dev

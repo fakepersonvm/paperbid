@@ -1,0 +1,66 @@
+// OWNER: meta ui-create. The engine names the creation UI uses, taken from the public
+// @paperbid/engine entry (the `meta`, `meta.metaSpec` and `market` namespaces) and flattened so
+// components can import them by name. Everything here is pure and safe in the browser. When a
+// component needs another engine name, add it here (TypeScript flags a missing one).
+import { market, meta, query } from "@paperbid/engine";
+
+export { query as engineQuery };
+export const { asFullBrand, estimateMetaAudience } = market;
+export type MetaAd = meta.MetaAd;
+export type MetaAdAccountSettings = meta.MetaAdAccountSettings;
+export type MetaAdLibraryEntry = meta.MetaAdLibraryEntry;
+export type MetaAdSet = meta.MetaAdSet;
+export type MetaAdSetEditable = meta.MetaAdSetEditable;
+export type MetaApp = meta.MetaApp;
+export type MetaAttributionSetting = meta.MetaAttributionSetting;
+export type MetaAudienceTargeting = meta.MetaAudienceTargeting;
+export type MetaAutomatedRule = meta.MetaAutomatedRule;
+export type MetaBudget = meta.MetaBudget;
+export type MetaBudgetSchedule = meta.MetaBudgetSchedule;
+export type MetaBusiness = meta.MetaBusiness;
+export type MetaCampaign = meta.MetaCampaign;
+export type MetaCampaignEditable = meta.MetaCampaignEditable;
+export type MetaCarouselCard = meta.MetaCarouselCard;
+export type MetaCatalog = meta.MetaCatalog;
+export type MetaCreativeSpec = meta.MetaCreativeSpec;
+export type MetaCustomAudience = meta.MetaCustomAudience;
+export type MetaDataset = meta.MetaDataset;
+export type MetaDaypart = meta.MetaDaypart;
+export type MetaDetailedTargetingItem = meta.MetaDetailedTargetingItem;
+export type MetaExperiment = meta.MetaExperiment;
+export type MetaGeoLocation = meta.MetaGeoLocation;
+export type MetaInstagramAccount = meta.MetaInstagramAccount;
+export type MetaLeadForm = meta.MetaLeadForm;
+export type MetaLeadFormQuestion = meta.MetaLeadFormQuestion;
+export type MetaLevel = meta.MetaLevel;
+export type MetaMediaRef = meta.MetaMediaRef;
+export type MetaPage = meta.MetaPage;
+export type MetaPlacementSettings = meta.MetaPlacementSettings;
+export type MetaProduct = meta.MetaProduct;
+export type MetaProductSetFilter = meta.MetaProductSetFilter;
+export type MetaRuleCondition = meta.MetaRuleCondition;
+export type MetaSchedule = meta.MetaSchedule;
+export type MetaState = meta.MetaState;
+export const { LEVEL_LABEL, adSetResultLabel, accountFromAct, actParam, adSetsOf, adsOf, adsOfCampaign, bidStrategyLabel, campaignsOf, computeAdvantageState, computeDeliveryStatus, defaultAudience, emptyCreativeSpec, findLocation, formatAudienceRange, formatMoney, isPublished, metaError, minDailyBudget, minLifetimeBudget, searchDetailedTargeting, searchLocations, significantEdits, withDraft } = meta;
+export type DetailedTargetingOption = meta.metaSpec.DetailedTargetingOption;
+export type MetaAbTestVariable = meta.metaSpec.MetaAbTestVariable;
+export type MetaAdDestination = meta.metaSpec.MetaAdDestination;
+export type MetaBidStrategy = meta.metaSpec.MetaBidStrategy;
+export type MetaCatalogVertical = meta.metaSpec.MetaCatalogVertical;
+export type MetaConversionLocation = meta.metaSpec.MetaConversionLocation;
+export type MetaCtaType = meta.metaSpec.MetaCtaType;
+export type MetaCustomAudienceSource = meta.metaSpec.MetaCustomAudienceSource;
+export type MetaExperimentType = meta.metaSpec.MetaExperimentType;
+export type MetaLeadStage = meta.metaSpec.MetaLeadStage;
+export type MetaLocationOption = meta.metaSpec.MetaLocationOption;
+export type MetaMatchKey = meta.metaSpec.MetaMatchKey;
+export type MetaObjective = meta.metaSpec.MetaObjective;
+export type MetaPaymentMethodType = meta.metaSpec.MetaPaymentMethodType;
+export type MetaPerformanceGoal = meta.metaSpec.MetaPerformanceGoal;
+export type MetaPlacementPosition = meta.metaSpec.MetaPlacementPosition;
+export type MetaPublisherPlatform = meta.metaSpec.MetaPublisherPlatform;
+export type MetaRuleAction = meta.metaSpec.MetaRuleAction;
+export type MetaRuleMetric = meta.metaSpec.MetaRuleMetric;
+export type MetaSpecialAdCategory = meta.metaSpec.MetaSpecialAdCategory;
+export type MetaStandardEvent = meta.metaSpec.MetaStandardEvent;
+export const { AB_TEST_KEY_METRICS, ACCOUNT_SPENDING_LIMIT, ADS_PER_AD_SET_LIMIT, ADVANTAGE_AUDIENCE, ADVANTAGE_CAMPAIGN_BUDGET, ADVANTAGE_PLACEMENTS_DEFAULT, AD_FORMAT_INFO, AD_LIBRARY, APP_STORES, ATTRIBUTION_MODEL_INFO, AUDIENCE_LIMITS, BID_STRATEGIES, BILLING, BILLING_EVENT_LABELS, BUDGET_SCHEDULING, CAROUSEL_LIMITS, CATALOG_LIMITS, CATALOG_VERTICALS, CATALOG_VERTICAL_LABELS, CONNECTION_METHOD_LABELS, CONVERSION_LOCATION_LABELS, COUNTRIES, CREATIVE_ENHANCEMENTS, CTAS_BY_DESTINATION, CTA_LABELS, CUSTOMER_LIST_IDENTIFIERS, CUSTOM_AUDIENCE_SOURCES, CUSTOM_AUDIENCE_SOURCE_INFO, CUSTOM_CONVERSION_LIMITS, CUSTOM_CONVERSION_RULE_OPERATORS, DAILY_BUDGET_OVERDELIVERY, DATASET_DIAGNOSTICS, DETAILED_TARGETING_OPTIONS, EMQ_SCORE, EXPERIMENT_LIMITS, FLEXIBLE_LIMITS, INVENTORY_FILTERS, LEAD_FORM_CUSTOM_QUESTION_TYPES, LIMITED_SPEND, LEAD_FORM_LIMITS, LEAD_FORM_PREFILL_QUESTIONS, LEAD_FORM_TYPES, LEAD_STAGES, LEARNING_MESSAGES, LEARNING_PHASE, LOCATIONS_REQUIRING_APP, LOCATIONS_REQUIRING_PAGE, MANUAL_PLACEMENTS_REMOVED_OBJECTIVES, MATCH_KEYS, MEDIA_SPECS, META_APP_EVENTS, META_LANGUAGES, META_OBJECTIVES, META_PLACEMENT_POSITIONS, META_PUBLISHER_PLATFORMS, META_SPECIAL_AD_CATEGORIES, META_STANDARD_EVENTS, OBJECTIVES, PARTNER_INTEGRATIONS, PAYMENT_METHOD_LABELS, PAYMENT_METHOD_TYPES, PERFORMANCE_GOALS, PLACEMENTS, PLACEMENT_GROUPS, PLACEMENT_GROUP_INFO, PLACEMENT_LABELS, PRODUCT_AVAILABILITY, PRODUCT_CONDITION, PRODUCT_SET_FILTER_FIELDS, PRODUCT_SET_FILTER_OPERATORS, PUBLISHER_PLATFORM_LABELS, RADIUS_LIMITS, RESTRICTED_CATEGORY_RULES, ROAS_GOAL_LIMITS, RULE_ACTIONS, RULE_LIMITS, RULE_METRICS, RULE_OPERATORS, RULE_SCHEDULES, RULE_TIME_RANGES, SPECIAL_AD_CATEGORIES, SPECIAL_AD_CATEGORY_MESSAGES, STANDARD_EVENTS, TEXT_LIMITS, attributionSettingLabel, defaultGoalFor, goalsFor } = meta.metaSpec;

@@ -1,0 +1,211 @@
+/* Paperbid's public pages (landing, privacy, terms): a 1960s long-copy print campaign laid on the
+ * Genesist Labs black. Each section is one full-page ad on coated cream stock in near-black ink;
+ * Caslon headlines and copy, Work Sans in thin wide-tracked capitals for the house voice, and GL
+ * violet only as the house mark. Light pages on a black table, on purpose: the simulator app keeps its
+ * own ps-* theme. */
+
+.ad {
+  --ad-black: #09090b; /* the table: Genesist Labs black */
+  --ad-on-black: #e8e6e3;
+  --ad-on-black-2: #a8a4b0;
+  --ad-paper: #f2ede2; /* coated magazine stock */
+  --ad-paper-2: #e6dfcf;
+  --ad-ink: #131116;
+  --ad-ink-2: #36323c;
+  --ad-ink-3: #5c5763;
+  --ad-rule: #c8bfac;
+  --ad-violet: #6a4bec; /* the house mark */
+  --ad-violet-2: #5638d6;
+  --ad-violet-light: #a592ff; /* violet on black */
+
+  color: var(--ad-on-black);
+  background: var(--ad-black);
+  font-family: var(--font-ad-text), "Iowan Old Style", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ad ::selection {
+  background: color-mix(in srgb, var(--ad-violet-light) 40%, transparent);
+  color: var(--ad-on-black);
+}
+.ad-page ::selection {
+  background: color-mix(in srgb, var(--ad-violet) 24%, transparent);
+  color: var(--ad-ink);
+}
+
+/* One full-page ad: a sheet of coated stock lying on the black table. */
+.ad-page {
+  position: relative;
+  background: var(--ad-paper);
+  color: var(--ad-ink);
+  color-scheme: light;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04),
+    0 28px 60px -28px rgb(0 0 0 / 0.9),
+    0 8px 20px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Voices */
+.ad-display {
+  font-family: var(--font-ad-display), "Iowan Old Style", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.ad-copy {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ad-ink-2);
+  text-wrap: pretty;
+  hyphens: auto;
+}
+.ad-copy strong {
+  color: var(--ad-ink);
+  font-weight: 700;
+}
+.ad-caps {
+  font-family: var(--font-ad-caps), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+.ad-wordmark {
+  font-family: var(--font-ad-caps), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  /* the tracking would push the last letter off-centre */
+  margin-right: -0.42em;
+}
+.ad-figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The opening letter of an ad's body copy */
+.ad-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-ad-display), Georgia, serif;
+  font-size: 4.1em;
+  line-height: 0.8;
+  padding: 0.06em 0.08em 0 0;
+  color: var(--ad-ink);
+}
+
+/* The house mark: a short violet rule, as on Genesist Labs */
+.ad-rule-mark {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: var(--ad-violet);
+}
+
+/* Halftone plates keep their dots crisp */
+.ad-plate {
+  image-rendering: auto;
+  filter: contrast(1.04);
+}
+
+/* Controls */
+.ad-focus:focus-visible {
+  outline: 2px solid var(--ad-violet);
+  outline-offset: 3px;
+}
+.ad-black .ad-focus:focus-visible,
+.ad-on-black.ad-focus:focus-visible {
+  outline-color: var(--ad-violet-light);
+}
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  font-family: var(--font-ad-caps), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ad-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ad-btn-primary {
+  background: var(--ad-violet);
+  color: #fbf9f4;
+}
+.ad-btn-primary:hover {
+  background: var(--ad-violet-2);
+}
+.ad-btn-secondary {
+  color: var(--ad-ink);
+  box-shadow: inset 0 0 0 1px var(--ad-ink);
+}
+.ad-btn-secondary:hover {
+  background: var(--ad-paper-2);
+}
+.ad-btn-ghost {
+  color: var(--ad-on-black);
+  box-shadow: inset 0 0 0 1px rgb(232 230 227 / 0.35);
+}
+.ad-btn-ghost:hover {
+  box-shadow: inset 0 0 0 1px var(--ad-on-black);
+}
+.ad-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ad-violet);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 160ms ease-out;
+}
+.ad-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The demonstration table: a newly run day is typeset in, left to right. */
+@keyframes ad-set {
+  from {
+    clip-path: inset(0 100% 0 0);
+    filter: blur(2px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+.ad-new > * {
+  animation: ad-set 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* The clip-out coupon */
+.ad-coupon {
+  border: 2px dashed var(--ad-ink);
+  background: var(--ad-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-new > * {
+    animation: none;
+  }
+  .ad-btn,
+  .ad-link {
+    transition: none;
+  }
+}
+
+.ad pre,
+.ad code {
+  font-family: var(--font-fragment-mono), ui-monospace, monospace;
+}
