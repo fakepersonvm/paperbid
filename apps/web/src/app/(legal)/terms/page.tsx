@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/marketing/legal-page";
 import { SITE } from "@/lib/site";
+import { share } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms of service", description: "The terms for using Paperbid, including its disclaimers." };
+export const metadata: Metadata = {
+  title: "Terms of service",
+  ...share({
+    title: "Terms of service | Paperbid",
+    description: "The terms for using Paperbid: an independent educational simulator, not affiliated with Meta or Google, that never spends real money or touches a real ad account.",
+    path: "/terms",
+  }),
+};
 
 export default function Terms() {
   return (

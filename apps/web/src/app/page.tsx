@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 // Paperbid's public landing page: a 1960s long-copy print campaign, presented by Brayden Cruz. Each
 // section is one full-page ad. Direction contract: .impeccable/surfaces/src-app-page-tsx.md. Every
 // number in the demonstration comes from the engine; every claim about the creator is owner-approved.
@@ -11,7 +12,14 @@ import { HeroVideo } from "@/components/marketing/hero-video";
 import { TypedHeadline } from "@/components/marketing/typed-headline";
 import { StartButton } from "@/components/marketing/start";
 import { CREATOR, SITE } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_SHARE, HOME_TITLE, share } from "@/lib/seo";
 import portrait from "../../public/site/brayden-cruz.webp";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  ...share({ title: HOME_TITLE, description: HOME_SHARE, path: "/" }),
+  description: HOME_DESCRIPTION,
+};
 
 const SAMPLE = simulate({ platform: "meta", dailyBudget: 100, days: 21, baseCpm: 12, ctr: 0.012, cvr: 0.04, seed: 7 }).map((d) => ({
   day: d.day,

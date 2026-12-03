@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/legal-page";
 import { SITE } from "@/lib/site";
+import { share } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "What Paperbid stores, where, and what it never collects." };
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  ...share({
+    title: "Privacy policy | Paperbid",
+    description: "Paperbid keeps your simulations in your own browser. What it stores, where, and what it never collects: no sign-up, no analytics, no tracking.",
+    path: "/privacy",
+  }),
+};
 
 export default function Privacy() {
   return (

@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Fragment_Mono } from "next/font/google";
 import "./globals.css";
 import { SimProvider } from "@/lib/sim/provider";
+import { HOME_DESCRIPTION, HOME_SHARE, HOME_TITLE, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 
 // The simulator uses the system face, like the ad platforms it imitates; Fragment Mono only for code and ids.
 const fragmentMono = Fragment_Mono({
@@ -15,10 +16,12 @@ const fragmentMono = Fragment_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://paperbid.dev"),
-  title: { default: "Paperbid: paper trading for paid media", template: "%s | Paperbid" },
-  description:
-    "Practice Meta Ads and Google Ads with paper money. Learning phases, auctions, policy reviews and platform glitches, simulated. Free and open source.",
+  title: { default: HOME_TITLE, template: "%s | Paperbid" },
+  description: HOME_DESCRIPTION,
   applicationName: "Paperbid",
+  // The fallback card for any page that doesn't set its own (simulator screens shared as links).
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", title: HOME_TITLE, description: HOME_SHARE, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_SHARE, images: [SHARE_IMAGE] },
   manifest: "/manifest.webmanifest",
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }] },
 };
